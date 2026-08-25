@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>// SAMUEL URREGO — BACKEND ARCHITECT & AI ORCHESTRATOR</title>
+  <meta name="description" content="Backend Architect & AI Orchestrator — engineering the invisible layer." />
+  <style>
+    :root {
+      --bg: #09090b;
+      --purple: #a855f7;
+      --magenta: #ec4899;
+      --text: #f4f4f5;
+      --muted: #71717a;
+      --border: #27272a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Courier New', ui-monospace, monospace;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .noise {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.05;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgb(255 255 255 / 0.2) 2px, rgb(255 255 255 / 0.2) 3px);
+    }
+    .card {
+      position: relative;
+      max-width: 640px;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: rgb(255 255 255 / 0.02);
+      backdrop-filter: blur(4px);
+      padding: 40px 32px;
+    }
+    .status {
+      color: var(--purple);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      animation: pulse 2s infinite;
+    }
+    h1 {
+      font-size: clamp(28px, 6vw, 40px);
+      line-height: 1.05;
+      font-weight: 800;
+      margin: 16px 0 8px;
+      color: var(--purple);
+    }
+    h1 span { color: var(--text); }
+    .quote {
+      margin-top: 24px;
+      max-width: 320px;
+      color: var(--muted);
+      font-size: 14px;
+      border-left: 2px solid var(--purple);
+      padding-left: 16px;
+      font-style: italic;
+    }
+    .actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: var(--purple);
+      color: #09090b;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid #000;
+      box-shadow: 8px 8px 0 rgba(0,0,0,1);
+      transition: transform .1s ease, box-shadow .1s ease;
+    }
+    .btn:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 rgba(0,0,0,1); }
+    .btn.ghost {
+      background: transparent;
+      color: var(--purple);
+      border-color: var(--purple);
+      box-shadow: 8px 8px 0 rgba(168,85,247,0.25);
+    }
+    .footer {
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="card">
+    <div class="status">// SYSTEM_STATUS: OPTIMIZED</div>
+    <h1>BACKEND<br />ARCHITECT <span>&</span><br />AI ORCHESTRATOR</h1>
+    <p class="quote">
+      &gt; "Architect of the invisible. I design the logic that holds the digital world together while others only see the surface."
+    </p>
+    <div class="actions">
+      <a class="btn" href="https://samuel-urrego.github.io/portfolio/" target="_blank" rel="noopener">[ VIEW_PORTFOLIO ]</a>
+      <a class="btn ghost" href="https://github.com/Samuel-Urrego" target="_blank" rel="noopener">[ GITHUB ]</a>
+    </div>
+    <div class="footer">© 2026 SYSTEM_ARCHITECT — SAMUEL ESTEBAN URREGO VALENCIA</div>
+  </main>
+</body>
+</html>
