@@ -14,7 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://samuel-urrego.github.io"><img src="https://img.shields.io/badge/Portfolio-VER_SISTEMA-a855f7?style=flat-square&logo=astro" alt="Portfolio" /></a>
+  <a href="https://port-folio-murex-mu.vercel.app"><img src="https://img.shields.io/badge/Portfolio-VER_SISTEMA-a855f7?style=flat-square&logo=astro" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/samuel-esteban-urrego-valencia-8a9b9126a/"><img src="https://img.shields.io/badge/LinkedIn-Conectar-0A66C2?style=flat-square&logo=linkedin" alt="LinkedIn" /></a>
 </p>
 
 ---
@@ -46,10 +47,10 @@ ARCHITECTURE: `Clean / SDD`
 
 ## CONNECT
 
-`> [ VIEW_FULL_PORTFOLIO ]` → **https://samuel-urrego.github.io**
+`> [ VIEW_FULL_PORTFOLIO ]` → **https://port-folio-murex-mu.vercel.app**
 
 - **GITHUB**: [Samuel-Urrego](https://github.com/Samuel-Urrego)
-- **LINKEDIN**: `[ LOCKED_IN_OFFICE ]` — pending link
+- **LINKEDIN**: [Samuel Esteban Urrego Valencia](https://www.linkedin.com/in/samuel-esteban-urrego-valencia-8a9b9126a/)
 
 ---
 
