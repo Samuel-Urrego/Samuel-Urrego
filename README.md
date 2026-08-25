@@ -20,8 +20,7 @@
 
 ## CONNECT
 
-`> [ VIEW_FULL_PORTFOLIO ]` → **https://port-folio-murex-mu.vercel.app**
-
+- **PORTFOLIO**: [port-folio-murex-mu.vercel.app](https://port-folio-murex-mu.vercel.app)
 - **GITHUB**: [Samuel-Urrego](https://github.com/Samuel-Urrego)
 - **LINKEDIN**: [Samuel Esteban Urrego Valencia](https://www.linkedin.com/in/samuel-esteban-urrego-valencia-8a9b9126a/)
 
