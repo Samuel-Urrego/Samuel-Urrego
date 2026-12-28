@@ -103,7 +103,7 @@
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
+<td colspan="2" valign="top">
   <h3><a href="https://github.com/Samuel-Urrego/Araxys-Web">Araxys-Web</a></h3>
   <p>Official documentation site for Araxys: Astro 6 + Tailwind CSS v4, Pagefind offline search, dark-first layout and 22+ security module guides. Deployed on Vercel.</p>
   <p>
@@ -112,16 +112,6 @@
     <img src="https://img.shields.io/badge/Pagefind-FF6B6B?style=flat-square" alt="Pagefind" />
   </p>
   <p><a href="https://github.com/Samuel-Urrego/Araxys-Web">Repository</a> · <a href="https://araxys-web.vercel.app">Live</a></p>
-</td>
-<td width="50%" valign="top">
-  <h3><a href="https://github.com/Samuel-Urrego/Capacitaciones-SST">Capacitaciones-SST</a></h3>
-  <p>Occupational health &amp; safety (SST) training web app: courses, quizzes, results and an admin area for questions. React 19 + Vite on Supabase auth and data, deployed on Vercel.</p>
-  <p>
-    <img src="https://img.shields.io/badge/React%2019-61DAFB?style=flat-square&logo=react&logoColor=0B0D10" alt="React 19" />
-    <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-    <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
-  </p>
-  <p><a href="https://github.com/Samuel-Urrego/Capacitaciones-SST">Repository</a> · <a href="https://capacitaciones-sst-zeta.vercel.app">Live</a></p>
 </td>
 </tr>
 </table>
@@ -180,7 +170,6 @@ These are product specs and architecture documents I wrote in December 2026. The
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
 ![Zustand](https://img.shields.io/badge/Zustand-2D3748?style=flat-square)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
 **AI, security & delivery**
