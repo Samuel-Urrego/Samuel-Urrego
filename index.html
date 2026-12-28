@@ -3,113 +3,603 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>// SAMUEL URREGO — BACKEND ARCHITECT & AI ORCHESTRATOR</title>
-  <meta name="description" content="Backend Architect & AI Orchestrator — engineering the invisible layer." />
+  <title>Samuel Urrego — Software Engineer · Backend, AI Engineering &amp; Security</title>
+  <meta name="description" content="Samuel Urrego — software engineer building backend systems, AI engineering tooling and security software. Rust, Python, TypeScript, .NET and SQL Server. Based in Colombia, open to remote roles." />
+  <meta name="theme-color" content="#090b0e" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Samuel Urrego — Software Engineer" />
+  <meta property="og:description" content="Backend systems. AI engineering &amp; security software. Rust · Python · TypeScript · .NET · SQL Server." />
+  <meta property="og:image" content="banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090b0e'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23e3b55e' stroke-opacity='.6' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-weight='700' font-size='27' fill='%23e3b55e'%3ESU%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #09090b;
-      --purple: #a855f7;
-      --magenta: #ec4899;
-      --text: #f4f4f5;
-      --muted: #71717a;
-      --border: #27272a;
+      --ink: #090b0e;
+      --ink-2: #0e1217;
+      --panel: #11161d;
+      --panel-2: #151b24;
+      --ivory: #f4efe6;
+      --muted: #98a1ae;
+      --muted-2: #6f7885;
+      --gold: #e3b55e;
+      --gold-soft: rgba(227, 181, 94, 0.14);
+      --line: rgba(244, 239, 230, 0.10);
+      --line-strong: rgba(244, 239, 230, 0.18);
+      --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      --display: "Bahnschrift SemiCondensed", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+      --radius: 14px;
+      --max: 1120px;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Courier New', ui-monospace, monospace;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      position: relative;
-      overflow: hidden;
+      background: var(--ink);
+      color: var(--ivory);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    .noise {
-      position: absolute; inset: 0; pointer-events: none; opacity: 0.05;
-      background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgb(255 255 255 / 0.2) 2px, rgb(255 255 255 / 0.2) 3px);
+    ::selection { background: rgba(227, 181, 94, 0.30); color: var(--ivory); }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+    .skip {
+      position: absolute; left: -9999px; top: 0; z-index: 100;
+      background: var(--gold); color: var(--ink); padding: 10px 16px; font-weight: 600;
     }
-    .card {
-      position: relative;
-      max-width: 640px;
-      width: 100%;
-      border: 1px solid var(--border);
-      background: rgb(255 255 255 / 0.02);
-      backdrop-filter: blur(4px);
-      padding: 40px 32px;
+    .skip:focus { left: 16px; top: 16px; }
+
+    /* ---------- atmosphere ---------- */
+    .backdrop {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(760px 460px at 82% -10%, rgba(227, 181, 94, 0.15), transparent 62%),
+        radial-gradient(680px 420px at -5% 42%, rgba(66, 108, 160, 0.14), transparent 60%),
+        linear-gradient(180deg, #090b0e 0%, #0a0d11 55%, #090b0e 100%);
     }
-    .status {
-      color: var(--purple);
-      font-size: 12px;
-      letter-spacing: 0.05em;
-      animation: pulse 2s infinite;
+    .backdrop::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(244, 239, 230, 0.08) 1px, transparent 1.2px);
+      background-size: 24px 24px;
+      -webkit-mask-image: radial-gradient(900px 560px at 78% 0%, #000 0%, transparent 76%);
+              mask-image: radial-gradient(900px 560px at 78% 0%, #000 0%, transparent 76%);
     }
+
+    .wrap { width: min(100% - 48px, var(--max)); margin-inline: auto; }
+
+    /* ---------- header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(9, 11, 14, 0.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .wrap {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 68px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .mark {
+      width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center;
+      border: 1px solid rgba(227, 181, 94, 0.55);
+      background: linear-gradient(160deg, rgba(227, 181, 94, 0.18), rgba(227, 181, 94, 0.02));
+      color: var(--gold); font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: 0.02em;
+    }
+    .brand-name {
+      font-family: var(--display); font-weight: 600; font-size: 16px; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .nav { display: flex; align-items: center; gap: 26px; }
+    .nav a {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: color 0.15s ease;
+    }
+    .nav a:hover { color: var(--ivory); }
+    .nav a.nav-cta { color: var(--gold); }
+    @media (max-width: 720px) { .nav a:not(.nav-cta) { display: none; } }
+
+    /* ---------- hero ---------- */
+    .hero { padding: clamp(56px, 9vw, 104px) 0 clamp(40px, 6vw, 72px); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(32px, 5vw, 64px); align-items: end; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+      padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(244, 239, 230, 0.025);
+    }
+    .pulse {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
+      box-shadow: 0 0 0 3px rgba(227, 181, 94, 0.18);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    .eyebrow b { color: var(--gold); font-weight: 500; }
+    .eyebrow .eb-short { display: none; }
+    @media (max-width: 560px) {
+      .eyebrow { font-size: 11px; letter-spacing: 0.12em; }
+      .eyebrow .eb-full { display: none; }
+      .eyebrow .eb-short { display: inline; }
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } html { scroll-behavior: auto; } }
+
     h1 {
-      font-size: clamp(28px, 6vw, 40px);
-      line-height: 1.05;
-      font-weight: 800;
-      margin: 16px 0 8px;
-      color: var(--purple);
+      margin-top: 26px;
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(44px, 6.4vw, 78px); line-height: 0.98; letter-spacing: 0.002em;
     }
-    h1 span { color: var(--text); }
-    .quote {
-      margin-top: 24px;
-      max-width: 320px;
-      color: var(--muted);
-      font-size: 14px;
-      border-left: 2px solid var(--purple);
-      padding-left: 16px;
-      font-style: italic;
+    h1 span { display: block; }
+    h1 .dim { color: rgba(244, 239, 230, 0.48); }
+    h1 .gold { color: var(--gold); }
+    .lede {
+      margin-top: 26px; max-width: 56ch; color: var(--muted); font-size: clamp(16px, 1.5vw, 18px);
     }
-    .actions {
-      margin-top: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
+    .lede strong { color: var(--ivory); font-weight: 600; }
+    .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
-      display: inline-block;
-      padding: 12px 20px;
-      background: var(--purple);
-      color: #09090b;
-      font-weight: 700;
-      text-decoration: none;
-      border: 2px solid #000;
-      box-shadow: 8px 8px 0 rgba(0,0,0,1);
-      transition: transform .1s ease, box-shadow .1s ease;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 12px 18px; border-radius: 10px; text-decoration: none;
+      font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em;
+      border: 1px solid var(--line-strong); color: var(--ivory);
+      background: rgba(244, 239, 230, 0.03);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
-    .btn:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 rgba(0,0,0,1); }
-    .btn.ghost {
-      background: transparent;
-      color: var(--purple);
-      border-color: var(--purple);
-      box-shadow: 8px 8px 0 rgba(168,85,247,0.25);
+    .btn:hover { transform: translateY(-1px); border-color: rgba(227, 181, 94, 0.6); background: rgba(227, 181, 94, 0.08); }
+    .btn.primary {
+      background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 600;
     }
-    .footer {
-      margin-top: 40px;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 0.04em;
+    .btn.primary:hover { background: #edc474; border-color: #edc474; }
+    .btn .arrow { font-family: var(--sans); }
+
+    /* stack index card in hero */
+    .index-card {
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(244, 239, 230, 0.055), rgba(244, 239, 230, 0.018));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(244, 239, 230, 0.06);
+      padding: 18px 22px 12px;
     }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .index-head {
+      display: flex; justify-content: space-between; gap: 12px; align-items: center;
+      padding-bottom: 12px; border-bottom: 1px solid var(--line);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .index-head .t { color: var(--gold); }
+    .index-head .s { color: var(--muted); }
+    .index-card ul { list-style: none; }
+    .index-card li {
+      display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: baseline;
+      padding: 12px 0; border-bottom: 1px solid rgba(244, 239, 230, 0.055);
+    }
+    .index-card li:last-child { border-bottom: 0; }
+    .index-card .k {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .index-card .v { font-size: 15px; line-height: 1.4; color: rgba(244, 239, 230, 0.9); }
+    .index-card .v b { font-weight: 600; }
+    .index-card .v em { font-style: normal; color: var(--muted); }
+
+    @media (max-width: 940px) {
+      .hero-grid { grid-template-columns: 1fr; align-items: start; }
+      .index-card { max-width: 640px; }
+    }
+    @media (max-width: 420px) {
+      .index-card li { grid-template-columns: 1fr; gap: 2px; }
+      .index-card { padding: 16px 18px 10px; }
+    }
+
+    /* ---------- sections ---------- */
+    section { padding: clamp(48px, 7vw, 84px) 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 34px; flex-wrap: wrap; }
+    .kicker {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+    }
+    h2 {
+      margin-top: 8px; font-family: var(--display); font-weight: 600;
+      font-size: clamp(30px, 3.6vw, 44px); line-height: 1.02; letter-spacing: 0.004em;
+    }
+    .section-note { color: var(--muted); font-size: 15px; max-width: 48ch; }
+
+    /* building cards */
+    .building { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      position: relative; display: flex; flex-direction: column; gap: 12px;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(244, 239, 230, 0.045), rgba(244, 239, 230, 0.015));
+      padding: 24px 24px 22px;
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+    .card:hover { border-color: rgba(227, 181, 94, 0.38); transform: translateY(-2px); }
+    @media (prefers-reduced-motion: reduce) { .card, .btn { transition: none; } .card:hover, .btn:hover { transform: none; } }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .card h3 { font-family: var(--display); font-weight: 600; font-size: 25px; letter-spacing: 0.01em; line-height: 1.1; }
+    .card h3 a { text-decoration: none; }
+    .card h3 a:hover { color: var(--gold); }
+    .tag {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(227, 181, 94, 0.4); border-radius: 999px;
+      padding: 3px 9px; white-space: nowrap;
+    }
+    .card p { color: var(--muted); font-size: 15px; }
+    .card p b { color: var(--ivory); font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; }
+    .chips li {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: rgba(244, 239, 230, 0.82);
+      border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; background: rgba(244, 239, 230, 0.028);
+    }
+    .card-links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 16px; }
+    .card-links a {
+      font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em; color: var(--ivory);
+      text-decoration: none; border-bottom: 1px solid rgba(227, 181, 94, 0.45); padding-bottom: 2px;
+    }
+    .card-links a:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* project grid */
+    .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .project { padding: 22px 22px 20px; }
+    .project h3 { font-size: 22px; }
+    .project .mono-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); }
+    @media (max-width: 960px) {
+      .building, .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 660px) {
+      .building, .projects { grid-template-columns: 1fr; }
+    }
+
+    /* stack */
+    .stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; }
+    .stack-block { border-top: 1px solid var(--line-strong); padding-top: 16px; }
+    .stack-block h3 {
+      font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .stack-block .chips li { font-size: 12px; padding: 5px 10px; }
+    @media (max-width: 900px) { .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .stack-grid { grid-template-columns: 1fr; } }
+
+    /* principles */
+    .principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line-strong); }
+    .principle { padding: 22px 24px 6px 0; }
+    .principle + .principle { padding-left: 24px; border-left: 1px solid var(--line); }
+    .principle .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--gold); }
+    .principle h3 { margin-top: 10px; font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: 0.01em; }
+    .principle p { margin-top: 8px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+    @media (max-width: 900px) {
+      .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+      .principle, .principle + .principle { padding: 20px 0 6px; border-left: 0; }
+    }
+    @media (max-width: 520px) { .principles { grid-template-columns: 1fr; } }
+
+    /* contact */
+    .contact-panel {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 32px; align-items: center;
+      border: 1px solid var(--line); border-radius: 18px;
+      background:
+        radial-gradient(560px 240px at 92% 0%, rgba(227, 181, 94, 0.13), transparent 70%),
+        linear-gradient(180deg, rgba(244, 239, 230, 0.05), rgba(244, 239, 230, 0.015));
+      padding: clamp(26px, 4vw, 44px);
+    }
+    .contact-panel h2 { margin-top: 10px; }
+    .contact-panel p { margin-top: 14px; color: var(--muted); max-width: 46ch; }
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+    .contact-list li {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      padding: 13px 0; border-bottom: 1px solid var(--line);
+    }
+    .contact-list li:last-child { border-bottom: 0; }
+    .contact-list .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-2); }
+    .contact-list a, .contact-list span.val { color: var(--ivory); text-decoration: none; font-size: 15px; text-align: right; overflow-wrap: anywhere; }
+    .contact-list a:hover { color: var(--gold); }
+    @media (max-width: 860px) { .contact-panel { grid-template-columns: 1fr; } }
+
+    footer { border-top: 1px solid var(--line); padding: 26px 0 40px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; }
+    footer p, footer a { color: var(--muted-2); font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; text-decoration: none; }
+    footer a:hover { color: var(--gold); }
   </style>
 </head>
 <body>
-  <div class="noise"></div>
-  <main class="card">
-    <div class="status">// SYSTEM_STATUS: OPTIMIZED</div>
-    <h1>BACKEND<br />ARCHITECT <span>&</span><br />AI ORCHESTRATOR</h1>
-    <p class="quote">
-      &gt; "Architect of the invisible. I design the logic that holds the digital world together while others only see the surface."
-    </p>
-    <div class="actions">
-      <a class="btn" href="https://port-folio-murex-mu.vercel.app" target="_blank" rel="noopener">[ VIEW_PORTFOLIO ]</a>
-      <a class="btn ghost" href="https://github.com/Samuel-Urrego" target="_blank" rel="noopener">[ GITHUB ]</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/samuel-esteban-urrego-valencia-8a9b9126a/" target="_blank" rel="noopener">[ LINKEDIN ]</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Samuel Urrego — home">
+        <span class="mark" aria-hidden="true">SU</span>
+        <span class="brand-name">Samuel Urrego</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#building">Building</a>
+        <a href="#work">Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#principles">Approach</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
     </div>
-    <div class="footer">© 2026 SYSTEM_ARCHITECT — SAMUEL ESTEBAN URREGO VALENCIA</div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span class="eb-full">Software Engineer <b>·</b> Colombia <b>·</b> Open to remote</span><span class="eb-short">Software Engineer <b>·</b> Open to remote</span></p>
+          <h1 id="hero-title">
+            <span>Backend systems.</span>
+            <span>AI engineering <span class="dim" style="display:inline">&amp;</span></span>
+            <span class="gold">security software.</span>
+          </h1>
+          <p class="lede">
+            I'm Samuel Esteban Urrego Valencia. I design and ship <strong>typed backends</strong>, <strong>agent tooling</strong> and
+            <strong>security libraries</strong> — mostly in Rust, Python and TypeScript, with .NET and SQL Server where the data lives.
+            I also build the 3D/CG visuals for my products myself.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="https://port-folio-murex-mu.vercel.app" target="_blank" rel="noopener">View portfolio <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn" href="https://github.com/Samuel-Urrego" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn" href="https://www.linkedin.com/in/samuel-esteban-urrego-valencia-8a9b9126a/" target="_blank" rel="noopener">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn" href="mailto:urregodev@gmail.com">Email</a>
+          </div>
+        </div>
+
+        <aside class="index-card" aria-label="Stack index">
+          <div class="index-head"><span class="t">Stack index</span><span class="s">05 domains</span></div>
+          <ul>
+            <li><span class="k">Rust</span><span class="v"><b>Nix</b> <em>— AI stack: Rust CLI, TUI, agents, skills</em></span></li>
+            <li><span class="k">Python</span><span class="v"><b>Araxys · Singularity</b> <em>— API security, typed SQL</em></span></li>
+            <li><span class="k">TypeScript</span><span class="v"><b>Astro · React · Fastify</b> <em>— docs, shops, apps</em></span></li>
+            <li><span class="k">.NET / SQL</span><span class="v"><b>SQLSERVERMCP · Blazor</b> <em>— SQL tooling</em></span></li>
+            <li><span class="k">3D / CG</span><span class="v"><b>Product visualisation</b> <em>— CG render pipeline</em></span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="building" aria-labelledby="building-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Currently building</p>
+            <h2 id="building-title">Three things shipping right now</h2>
+          </div>
+          <p class="section-note">Active work I can point to — tagged releases, live traffic and shipped code — not a graveyard of half-finished demos.</p>
+        </div>
+
+        <div class="building">
+          <article class="card">
+            <div class="card-top">
+              <h3><a href="https://github.com/Samuel-Urrego/Nix" target="_blank" rel="noopener">Nix</a></h3>
+              <span class="tag">v0.3.0</span>
+            </div>
+            <p>Open-source <b>AI engineering stack</b> for disciplined software delivery: spec-driven development, strict TDD, reviewer gates, adversarial <em>Judgment Day</em> review and persistent memory — in one native Rust CLI/TUI binary, no Node runtime.</p>
+            <ul class="chips" aria-label="Stack">
+              <li>Rust</li><li>nix-core + nix-ai</li><li>CLI / TUI</li><li>MIT</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/Samuel-Urrego/Nix" target="_blank" rel="noopener">Repository ↗</a>
+              <a href="https://github.com/Samuel-Urrego/Nix/releases" target="_blank" rel="noopener">Releases ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3><a href="https://github.com/Samuel-Urrego/Araxys" target="_blank" rel="noopener">Araxys</a></h3>
+              <span class="tag">v0.14.0</span>
+            </div>
+            <p>Plug-and-play <b>security for FastAPI</b>: JWT, OAuth2/OIDC, API keys, MFA, WebAuthn, RBAC, rate limiting, honeypots, prompt-injection and malware guards, AWS WAF bridge, threat intelligence and AES-256-GCM encrypted audit logs.</p>
+            <ul class="chips" aria-label="Stack">
+              <li>Python</li><li>FastAPI</li><li>Pydantic v2</li><li>PyPI</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/Samuel-Urrego/Araxys" target="_blank" rel="noopener">Repository ↗</a>
+              <a href="https://pypi.org/project/araxys/" target="_blank" rel="noopener">PyPI ↗</a>
+              <a href="https://araxys-web.vercel.app" target="_blank" rel="noopener">Docs ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3><a href="https://vemova.com.co" target="_blank" rel="noopener">Vemova</a></h3>
+              <span class="tag">Live · private code</span>
+            </div>
+            <p>E-commerce platform for a Colombian jewellery brand (925 silver &amp; 18k gold): React 19 storefront with a <b>Three.js 3D collection viewer</b>, own-CSS back-office and a Fastify 5 + Drizzle + MySQL API that runs through whitelisted stored procedures. CI tests against a MySQL service.</p>
+            <ul class="chips" aria-label="Stack">
+              <li>React 19</li><li>Fastify 5</li><li>Drizzle</li><li>MySQL</li><li>Three.js</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://vemova.com.co" target="_blank" rel="noopener">vemova.com.co ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Featured projects</p>
+            <h2 id="work-title">Libraries, tools and products</h2>
+          </div>
+          <p class="section-note">Published packages, developer tools and live sites. Everything below links to public code.</p>
+        </div>
+
+        <div class="projects">
+          <article class="card project">
+            <div class="card-top"><h3><a href="https://github.com/Samuel-Urrego/Singularity" target="_blank" rel="noopener">Singularity</a></h3><span class="mono-label">Python · PyPI</span></div>
+            <p>SQL Server stored procedures → Pydantic v2 models, automatically. Introspect a procedure and get a typed model at runtime or as generated Python code you can commit.</p>
+            <ul class="chips" aria-label="Stack"><li>SQL Server</li><li>Pydantic v2</li><li>ODBC</li><li>CLI</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/Samuel-Urrego/Singularity" target="_blank" rel="noopener">Repository ↗</a>
+              <a href="https://pypi.org/project/singularitysql/" target="_blank" rel="noopener">PyPI ↗</a>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="card-top"><h3><a href="https://github.com/Samuel-Urrego/SQLSERVERMCP" target="_blank" rel="noopener">SQLSERVERMCP</a></h3><span class="mono-label">C# · .NET 10</span></div>
+            <p>Model Context Protocol server for SQL Server: eight read-only tools for tables, schemas, keys, indexes and stored procedures, plus guarded SELECT / WITH queries for AI agents.</p>
+            <ul class="chips" aria-label="Stack"><li>.NET 10</li><li>MCP SDK</li><li>SQL Server</li><li>JSON results</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/Samuel-Urrego/SQLSERVERMCP" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="card-top"><h3><a href="https://github.com/Samuel-Urrego/ChatBotVectorialDB" target="_blank" rel="noopener">ChatBotVectorialDB</a></h3><span class="mono-label">Python · RAG</span></div>
+            <p>RAG backend for regulatory and legal document Q&amp;A: PyPDF ingestion, 2048-dim OpenAI embeddings in Pinecone, and a GPT-4o-mini answering chain served by FastAPI.</p>
+            <ul class="chips" aria-label="Stack"><li>FastAPI</li><li>LangChain</li><li>Pinecone</li><li>OpenAI</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/Samuel-Urrego/ChatBotVectorialDB" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="card-top"><h3><a href="https://github.com/Samuel-Urrego/PortFolio" target="_blank" rel="noopener">PortFolio</a></h3><span class="mono-label">Astro · Live</span></div>
+            <p>Bilingual EN/ES portfolio and terminal-style case-study site: Astro, Tailwind CSS and TypeScript, atomic components, native i18n routing and a static build on Vercel.</p>
+            <ul class="chips" aria-label="Stack"><li>Astro</li><li>TypeScript</li><li>Tailwind CSS</li><li>i18n</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/Samuel-Urrego/PortFolio" target="_blank" rel="noopener">Repository ↗</a>
+              <a href="https://port-folio-murex-mu.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="card-top"><h3><a href="https://github.com/Samuel-Urrego/Araxys-Web" target="_blank" rel="noopener">Araxys-Web</a></h3><span class="mono-label">Astro 6 · Docs</span></div>
+            <p>Official documentation site for Araxys: Astro 6 + Tailwind CSS v4, Pagefind offline search, dark-first layout and guides for every security module.</p>
+            <ul class="chips" aria-label="Stack"><li>Astro 6</li><li>Tailwind v4</li><li>Pagefind</li><li>Vercel</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/Samuel-Urrego/Araxys-Web" target="_blank" rel="noopener">Repository ↗</a>
+              <a href="https://araxys-web.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="card-top"><h3><a href="https://github.com/Samuel-Urrego/Capacitaciones-SST" target="_blank" rel="noopener">Capacitaciones-SST</a></h3><span class="mono-label">React · Live</span></div>
+            <p>Occupational health &amp; safety (SST) training app: courses, quizzes, results and an admin area for questions. React 19 + Vite on Supabase auth and data.</p>
+            <ul class="chips" aria-label="Stack"><li>React 19</li><li>Vite</li><li>Supabase</li><li>Vercel</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/Samuel-Urrego/Capacitaciones-SST" target="_blank" rel="noopener">Repository ↗</a>
+              <a href="https://capacitaciones-sst-zeta.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Tech stack</p>
+            <h2 id="stack-title">Tools I reach for</h2>
+          </div>
+          <p class="section-note">Chosen for fit, not fashion — and every item here shows up in code I can link to.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-block">
+            <h3>Languages</h3>
+            <ul class="chips">
+              <li>Rust</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C#</li><li>SQL</li>
+            </ul>
+          </div>
+          <div class="stack-block">
+            <h3>Backend &amp; APIs</h3>
+            <ul class="chips">
+              <li>FastAPI</li><li>Pydantic v2</li><li>Fastify 5</li><li>Node.js 22</li><li>.NET 10</li><li>Blazor</li><li>Dapper</li><li>Stored procedures</li>
+            </ul>
+          </div>
+          <div class="stack-block">
+            <h3>Data</h3>
+            <ul class="chips">
+              <li>SQL Server</li><li>MySQL 8</li><li>Redis</li><li>Pinecone</li><li>Drizzle ORM</li><li>ODBC</li>
+            </ul>
+          </div>
+          <div class="stack-block">
+            <h3>Frontend &amp; product</h3>
+            <ul class="chips">
+              <li>Astro</li><li>React 19</li><li>Tailwind CSS</li><li>Vite</li><li>Three.js</li><li>Zustand</li><li>Supabase</li><li>Vercel</li>
+            </ul>
+          </div>
+          <div class="stack-block">
+            <h3>AI &amp; security</h3>
+            <ul class="chips">
+              <li>MCP</li><li>LangChain</li><li>OpenAI</li><li>JWT</li><li>OAuth2 / OIDC</li><li>RBAC</li><li>WebAuthn</li><li>AES-256-GCM</li>
+            </ul>
+          </div>
+          <div class="stack-block">
+            <h3>Delivery &amp; craft</h3>
+            <ul class="chips">
+              <li>Git</li><li>GitHub Actions</li><li>SDD</li><li>Strict TDD</li><li>Review gates</li><li>3D / CG pipeline</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles" aria-labelledby="principles-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">How I work</p>
+            <h2 id="principles-title">Engineering over vibes</h2>
+          </div>
+          <p class="section-note">The same operating system I encode into Nix — applied to every repo.</p>
+        </div>
+
+        <div class="principles">
+          <div class="principle">
+            <span class="num">01</span>
+            <h3>Spec before code</h3>
+            <p>Behaviour and contracts get written down first, so changes are designed instead of improvised.</p>
+          </div>
+          <div class="principle">
+            <span class="num">02</span>
+            <h3>Tests are delivery</h3>
+            <p>Strict TDD on new work. Automated tests are the regression gate, never the finish line.</p>
+          </div>
+          <div class="principle">
+            <span class="num">03</span>
+            <h3>Gates before merge</h3>
+            <p>Reviewer passes and an adversarial second look (Judgment Day) on risky changes.</p>
+          </div>
+          <div class="principle">
+            <span class="num">04</span>
+            <h3>Memory that lasts</h3>
+            <p>Decisions and context are persisted with Engram, so the next session starts informed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <p class="kicker">Contact</p>
+            <h2 id="contact-title">Let's build something solid.</h2>
+            <p>Open to remote Backend, AI Engineering and Full-Stack roles. I reply fastest by email — send the problem, the stack and the timeline.</p>
+            <div class="actions">
+              <a class="btn primary" href="mailto:urregodev@gmail.com">urregodev@gmail.com</a>
+            </div>
+          </div>
+          <ul class="contact-list">
+            <li><span class="lbl">Portfolio</span><a href="https://port-folio-murex-mu.vercel.app" target="_blank" rel="noopener">port-folio-murex-mu.vercel.app ↗</a></li>
+            <li><span class="lbl">LinkedIn</span><a href="https://www.linkedin.com/in/samuel-esteban-urrego-valencia-8a9b9126a/" target="_blank" rel="noopener">Samuel Esteban Urrego Valencia ↗</a></li>
+            <li><span class="lbl">GitHub</span><a href="https://github.com/Samuel-Urrego" target="_blank" rel="noopener">github.com/Samuel-Urrego ↗</a></li>
+            <li><span class="lbl">Location</span><span class="val">Colombia (UTC−5) · Remote</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Samuel Esteban Urrego Valencia</p>
+      <p><a href="https://github.com/Samuel-Urrego/Samuel-Urrego">Source of this page ↗</a></p>
+    </div>
+  </footer>
 </body>
 </html>

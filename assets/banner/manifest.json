@@ -1,0 +1,27 @@
+{
+  "asset": "banner.png",
+  "role": "GitHub profile README hero + Open Graph image",
+  "recipe": "assets/banner/banner.html",
+  "renderer": "assets/banner/render.mjs",
+  "renderer_engine": "Microsoft Edge (Chromium headless), --force-device-scale-factor=2",
+  "logical_size": { "width": 1280, "height": 320 },
+  "pixel_size": { "width": 2560, "height": 640 },
+  "format": "PNG",
+  "bytes": 371546,
+  "sha256": "e7bff091d4d0704988526492aac5d4d6ec98e83ef9558a450a8988a678ebf9e2",
+  "fonts": ["Bahnschrift SemiCondensed", "Segoe UI", "Cascadia Mono"],
+  "palette": {
+    "ink": "#090b0e",
+    "ivory": "#f4efe6",
+    "muted": "#939cab",
+    "gold": "#e3b55e"
+  },
+  "claims_source": [
+    "github.com/Samuel-Urrego (public repositories and descriptions)",
+    "pypi.org/project/araxys (0.14.0)",
+    "pypi.org/project/singularitysql (0.1.1)",
+    "github.com/Samuel-Urrego/Nix release v0.3.0 (gh release list)",
+    "github.com/Samuel-Urrego/ADMIN-VEMOVA local working copy + vemova.com.co (private repo, public site)"
+  ],
+  "regenerate": "node assets/banner/render.mjs"
+}

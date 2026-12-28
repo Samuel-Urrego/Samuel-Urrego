@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Samuel Urrego — profile banner</title>
+<style>
+  :root {
+    --ink: #090b0e;
+    --ivory: #f4efe6;
+    --muted: #939cab;
+    --gold: #e3b55e;
+    --line: rgba(244, 239, 230, 0.10);
+    --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+    --sans: "Segoe UI", system-ui, sans-serif;
+    --display: "Bahnschrift SemiCondensed", "Bahnschrift", "Segoe UI", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 320px; overflow: hidden; }
+  body {
+    position: relative;
+    background: var(--ink);
+    color: var(--ivory);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* atmosphere */
+  .glow-gold {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(520px 340px at 82% -18%, rgba(227, 181, 94, 0.20), transparent 62%),
+      radial-gradient(460px 300px at 0% 118%, rgba(78, 122, 176, 0.16), transparent 60%);
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(244, 239, 230, 0.085) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    background-position: 11px 11px;
+    -webkit-mask-image: radial-gradient(680px 280px at 88% 40%, #000 0%, transparent 78%);
+            mask-image: radial-gradient(680px 280px at 88% 40%, #000 0%, transparent 78%);
+  }
+  .vignette {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(9, 11, 14, 0.0) 55%, rgba(9, 11, 14, 0.55) 100%);
+  }
+  /* hairline registration frame */
+  .frame { position: absolute; inset: 0; pointer-events: none; }
+  .frame::before, .frame::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
+  }
+  .frame::before { top: 0; }
+  .frame::after { bottom: 0; }
+
+  .left {
+    position: absolute; left: 56px; top: 31px; width: 604px; height: 258px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .id { display: flex; align-items: center; gap: 14px; }
+  .mark {
+    width: 44px; height: 44px; border-radius: 10px;
+    border: 1px solid rgba(227, 181, 94, 0.55);
+    background: linear-gradient(160deg, rgba(227, 181, 94, 0.16), rgba(227, 181, 94, 0.02));
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 19px; letter-spacing: 0.02em; color: var(--gold);
+    font-stretch: 88%;
+  }
+  .name {
+    font-size: 15.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--ivory);
+  }
+  .role {
+    margin-top: 5px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .role b { color: var(--gold); font-weight: 500; }
+
+  h1 {
+    font-family: var(--display); font-weight: 600;
+    font-size: 54px; line-height: 1.03; letter-spacing: 0.002em;
+    margin-top: 0;
+  }
+  h1 span { display: block; white-space: nowrap; }
+  h1 .dim { color: rgba(244, 239, 230, 0.55); }
+  h1 .gold { color: var(--gold); }
+  h1 .light { font-weight: 300; color: var(--muted); }
+
+  .contact {
+    display: flex; align-items: center; gap: 11px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--muted);
+  }
+  .contact .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); opacity: 0.9; }
+  .contact b { color: var(--ivory); font-weight: 500; }
+
+  /* stack index panel */
+  .panel {
+    position: absolute; right: 56px; top: 31px; width: 548px; height: 258px;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: linear-gradient(180deg, rgba(244, 239, 230, 0.055), rgba(244, 239, 230, 0.018));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(244, 239, 230, 0.06);
+    padding: 16px 24px 11px 24px;
+    display: flex; flex-direction: column;
+  }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .panel-head .title { color: var(--gold); }
+  .panel-head .status { display: flex; align-items: center; gap: 7px; color: var(--ivory); }
+  .pulse {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+    box-shadow: 0 0 0 3px rgba(227, 181, 94, 0.18);
+  }
+  ul { list-style: none; flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 9px 0 4px; }
+  li {
+    display: grid; grid-template-columns: 112px 1fr; align-items: baseline;
+    padding: 6px 0; border-bottom: 1px solid rgba(244, 239, 230, 0.055);
+  }
+  li:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .k {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .v { font-size: 15.5px; line-height: 1.22; color: rgba(244, 239, 230, 0.90); letter-spacing: 0.005em; }
+  .v em { font-style: normal; color: var(--muted); }
+  .v b { font-weight: 600; color: var(--ivory); }
+</style>
+</head>
+<body>
+  <div class="glow-gold"></div>
+  <div class="grid"></div>
+  <div class="vignette"></div>
+
+  <header class="left">
+    <div class="id">
+      <div class="mark">SU</div>
+      <div>
+        <div class="name">Samuel Urrego</div>
+        <div class="role">Software Engineer <b>·</b> Colombia <b>·</b> Remote</div>
+      </div>
+    </div>
+
+    <h1>
+      <span>Backend systems.</span>
+      <span>AI engineering <span class="dim" style="display:inline">&amp;</span></span>
+      <span class="gold">security software.</span>
+    </h1>
+
+    <div class="contact">
+      <b>urregodev@gmail.com</b>
+      <span class="dot"></span>
+      <span>github.com/Samuel-Urrego</span>
+      <span class="dot"></span>
+      <span>port-folio-murex-mu.vercel.app</span>
+    </div>
+  </header>
+
+  <aside class="panel">
+    <div class="panel-head">
+      <span class="title">Stack index</span>
+      <span class="status"><span class="pulse"></span>Open to work · Remote</span>
+    </div>
+    <ul>
+      <li>
+        <span class="k">Rust</span>
+        <span class="v"><b>Nix</b> <em>— AI stack: Rust CLI, TUI, agents, skills</em></span>
+      </li>
+      <li>
+        <span class="k">Python</span>
+        <span class="v"><b>Araxys</b> <em>— security for FastAPI ·</em> <b>Singularity</b> <em>· RAG</em></span>
+      </li>
+      <li>
+        <span class="k">TypeScript</span>
+        <span class="v"><b>Astro · React · Fastify</b> <em>— docs, shops, apps</em></span>
+      </li>
+      <li>
+        <span class="k">.NET / SQL</span>
+        <span class="v"><b>SQLSERVERMCP · Blazor</b> <em>— SQL Server tooling</em></span>
+      </li>
+      <li>
+        <span class="k">3D / CG</span>
+        <span class="v"><b>Product visualisation</b> <em>— modelling, look-dev, render</em></span>
+      </li>
+    </ul>
+  </aside>
+</body>
+</html>
