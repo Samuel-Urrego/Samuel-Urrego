@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.png" alt="Samuel Urrego — Software Engineer: backend systems, AI engineering and security software. Stack index: Rust (Nix), Python (Araxys, Singularity, RAG), TypeScript (Astro, React, Fastify), .NET / SQL (SQLSERVERMCP, Blazor), 3D / CG product visualisation." width="100%" />
+  <img src="banner.png" alt="Samuel Urrego — Software Engineer: secure FastAPI backends, LLM &amp; RAG systems, and Rust tooling for AI delivery. Stack index: Python (Araxys, ChatBotVectorialDB — FastAPI, RAG, Pydantic), Rust (Nix — CLI, TUI, agents, skills), TypeScript (Astro, React, Fastify), .NET / SQL (SQLSERVERMCP, Blazor), 3D / CG product visualisation with a Rust path tracer + 3D pipeline." width="100%" />
 </p>
 
 <p align="center">
@@ -9,35 +9,36 @@
   <a href="https://github.com/Samuel-Urrego"><img src="https://img.shields.io/badge/GitHub-Samuel--Urrego-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
 </p>
 
-<h3 align="center">Software engineer building backend systems, AI engineering tooling and security software.</h3>
+<h3 align="center">I build secure Python/FastAPI backends and LLM/RAG systems — and the Rust tooling that keeps AI-assisted delivery disciplined.</h3>
 
 <p align="center">
-  Based in Colombia (UTC−5) · open to remote <b>Backend</b>, <b>AI Engineering</b> and <b>Full-Stack</b> roles.<br/>
-  I work mostly in <b>Rust</b>, <b>Python</b> and <b>TypeScript</b>, with <b>.NET</b> and <b>SQL Server</b> where the data lives —
-  and I ship the 3D/CG visuals for my products myself.
+  Based in Colombia (UTC−5) · open to remote roles.<br/>
+  Targeting <b>Backend Engineer (Python/FastAPI + LLM/RAG)</b> · <b>Forward-Deployed / AI Solutions Engineer</b> ·
+  <b>Software Engineer (Rust or C#/.NET backend)</b> · <b>Full-Stack Engineer (Python + React/TypeScript)</b>.<br/>
+  I also render my own 3D/CG product visuals with a private <b>Rust path tracer</b> and Python pipeline.
 </p>
 
 ---
 
-## Currently building
+## Flagship work
 
 | Project | What it is right now |
 |---|---|
-| **[Nix](https://github.com/Samuel-Urrego/Nix)** `v0.3.0` | My open-source AI engineering stack for disciplined software delivery — a Rust workspace (`nix-core` + `nix-ai`) that ships one native CLI/TUI binary, no Node runtime. Built around spec-driven development, strict TDD, reviewer gates, adversarial *Judgment Day* review and persistent memory. |
-| **[Araxys](https://github.com/Samuel-Urrego/Araxys)** `v0.14.0` | Plug-and-play security for FastAPI, published on PyPI: authentication and access control (JWT, OAuth2/OIDC, API keys, MFA, WebAuthn, RBAC, sessions), rate limiting and honeypots, input hardening (XSS/SQLi sanitization, prompt-injection and malware guards, XXE), security-headers audit, AWS WAF bridge, threat intelligence, GraphQL security, secrets rotation and AES-256-GCM encrypted audit logging. |
+| **[Araxys](https://github.com/Samuel-Urrego/Araxys)** `v0.14.0` | Python security middleware for FastAPI, published on PyPI: authentication and access control (JWT, OAuth2/OIDC, API keys, MFA, WebAuthn, RBAC, sessions), rate limiting and honeypots, input hardening (XSS/SQLi sanitization, prompt-injection and malware guards, XXE), security-headers audit, AWS WAF bridge, threat intelligence, GraphQL security, secrets rotation and AES-256-GCM encrypted audit logging — with optional Redis, OpenTelemetry and Prometheus integrations. |
+| **[Nix](https://github.com/Samuel-Urrego/Nix)** `v0.3.0` | My open-source stack for agentic, disciplined software delivery — a Rust workspace (`nix-core` + `nix-ai`) that ships one native CLI/TUI binary, no Node runtime. Built around spec-driven development, strict TDD, reviewer gates, adversarial *Judgment Day* review and persistent memory, with a catalog of agents and skills for AI-assisted work. |
 | **Vemova** *(private repo)* | E-commerce platform for a Colombian jewellery brand (925 silver & 18k gold), live at **[vemova.com.co](https://vemova.com.co)**: React 19 + Vite storefront with a Three.js 3D collection viewer, own-CSS back-office, and a Fastify 5 + Drizzle + MySQL API that goes through whitelisted stored procedures. CI runs the test suite against a MySQL service. |
 
 ---
 
 ## What I do
 
-| Backend & APIs | AI engineering & tooling |
+| Backend & APIs | LLM, RAG & AI agents |
 |---|---|
-| Typed **FastAPI** services with Pydantic v2, **Fastify** APIs on MySQL, **.NET 10** services and **SQL Server** data access (Dapper, stored procedures, ODBC). I care about contracts, boundaries and services you can test without the network. | **MCP servers** that let agents inspect real databases, **RAG pipelines** (LangChain, Pinecone, OpenAI), and the tooling around agents: specs, tests, review gates, persistent memory and repeatable workflows. |
+| Typed **Python/FastAPI** services with Pydantic v2 and REST APIs, **Fastify** APIs on MySQL, **.NET 10** services and typed SQL Server data access (Dapper, stored procedures, ODBC). Contracts and boundaries first — services you can test without the network. | **RAG pipelines** (LangChain, Pinecone vector store, 2048-dim OpenAI embeddings, GPT-4o-mini), **MCP servers** that let agents inspect real databases, and agentic delivery tooling: specs, tests, review gates, persistent memory and repeatable workflows. |
 
 | Security engineering | Full-stack & 3D product |
 |---|---|
-| Secure-by-default building blocks for FastAPI: authentication, authorization, rate limiting, input sanitization, secrets rotation, encrypted audit trails — packaged as a library instead of copy-pasted middleware. | **Astro** docs and portfolio sites, **React 19** apps, **Three.js** product viewers, and a **3D/CG pipeline** (procedural modelling, look-dev, rendering and visual QA) for product visualisation. |
+| Secure-by-default building blocks for FastAPI: **JWT/OAuth2/OIDC** auth, RBAC, MFA and WebAuthn, rate limiting, input sanitization, prompt-injection guards, secrets rotation and encrypted audit trails — packaged as a library instead of copy-pasted middleware. | **React 19** apps, **Three.js** product viewers, **Astro + TypeScript** docs and portfolio sites, and a **3D/CG pipeline** — private Rust CPU path tracer plus Python tooling for modelling, look-dev, rendering and visual QA. |
 
 ---
 
@@ -56,32 +57,19 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-  <h3><a href="https://github.com/Samuel-Urrego/Nix">Nix</a></h3>
-  <p>Open-source AI engineering stack for disciplined software delivery: SDD, strict TDD, reviewers, Judgment Day and persistent memory in a single native Rust CLI/TUI.</p>
+  <h3><a href="https://github.com/Samuel-Urrego/ChatBotVectorialDB">ChatBotVectorialDB</a></h3>
+  <p>RAG backend for regulatory and legal document Q&amp;A: FastAPI + LangChain over a Pinecone vector store (2048-dim OpenAI embeddings), PyPDF ingestion, and a GPT-4o-mini answering chain with a strict corporate prompt.</p>
   <p>
-    <img src="https://img.shields.io/github/v/release/Samuel-Urrego/Nix?style=flat-square&label=release&color=E3B55E" alt="Nix release" />
-    <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
-    <img src="https://img.shields.io/badge/CLI%20%2F%20TUI-1F2937?style=flat-square" alt="CLI / TUI" />
-    <img src="https://img.shields.io/badge/license-MIT-3DA639?style=flat-square" alt="MIT" />
-  </p>
-  <p><a href="https://github.com/Samuel-Urrego/Nix">Repository</a> · <a href="https://github.com/Samuel-Urrego/Nix/releases">Releases</a></p>
-</td>
-<td width="50%" valign="top">
-  <h3><a href="https://github.com/Samuel-Urrego/Araxys">Araxys</a></h3>
-  <p>Plug-and-play security library for FastAPI — 20+ modules covering auth, access control, rate limiting, input protection, threat intelligence and encrypted audit logs.</p>
-  <p>
-    <img src="https://img.shields.io/pypi/v/araxys?style=flat-square&label=pypi&color=E3B55E" alt="Araxys on PyPI" />
-    <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
     <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-    <img src="https://img.shields.io/badge/Pydantic%20v2-E92063?style=flat-square&logo=pydantic&logoColor=white" alt="Pydantic v2" />
+    <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white" alt="LangChain" />
+    <img src="https://img.shields.io/badge/Pinecone%20vector%20store-1B1B1B?style=flat-square" alt="Pinecone vector store" />
+    <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square" alt="OpenAI" />
   </p>
-  <p><a href="https://github.com/Samuel-Urrego/Araxys">Repository</a> · <a href="https://pypi.org/project/araxys/">PyPI</a> · <a href="https://araxys-web.vercel.app">Docs</a></p>
+  <p><a href="https://github.com/Samuel-Urrego/ChatBotVectorialDB">Repository</a></p>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
   <h3><a href="https://github.com/Samuel-Urrego/Singularity">Singularity</a></h3>
-  <p>SQL Server stored procedures → Pydantic v2 models, automatically. Connect, introspect, and get a typed model at runtime or as generated Python code you can commit.</p>
+  <p>SQL Server stored procedures → Pydantic v2 models, automatically. Connect, introspect, and get a typed model at runtime or as generated Python code you can commit — typed data access for Python and AI agents.</p>
   <p>
     <img src="https://img.shields.io/pypi/v/singularitysql?style=flat-square&label=pypi&color=E3B55E" alt="SingularitySQL on PyPI" />
     <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
@@ -90,6 +78,8 @@
   </p>
   <p><a href="https://github.com/Samuel-Urrego/Singularity">Repository</a> · <a href="https://pypi.org/project/singularitysql/">PyPI</a></p>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
   <h3><a href="https://github.com/Samuel-Urrego/SQLSERVERMCP">SQLSERVERMCP</a></h3>
   <p>Model Context Protocol server for SQL Server, built on .NET 10 with the official MCP SDK. Gives AI agents eight read-only tools for schemas, indexes and stored procedures, plus guarded SELECT/WITH queries.</p>
@@ -100,19 +90,6 @@
     <img src="https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square" alt="SQL Server" />
   </p>
   <p><a href="https://github.com/Samuel-Urrego/SQLSERVERMCP">Repository</a></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-  <h3><a href="https://github.com/Samuel-Urrego/ChatBotVectorialDB">ChatBotVectorialDB</a></h3>
-  <p>RAG backend for regulatory and legal document Q&amp;A: FastAPI + LangChain orchestration, PyPDF ingestion, 2048-dim OpenAI embeddings stored in Pinecone, and a GPT-4o-mini answering chain with a strict corporate prompt.</p>
-  <p>
-    <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-    <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white" alt="LangChain" />
-    <img src="https://img.shields.io/badge/Pinecone-1B1B1B?style=flat-square" alt="Pinecone" />
-    <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square" alt="OpenAI" />
-  </p>
-  <p><a href="https://github.com/Samuel-Urrego/ChatBotVectorialDB">Repository</a></p>
 </td>
 <td width="50%" valign="top">
   <h3><a href="https://github.com/Samuel-Urrego/PortFolio">PortFolio</a></h3>
@@ -148,6 +125,19 @@
 </td>
 </tr>
 </table>
+
+---
+
+## In design — specs first, no code yet
+
+These are product specs and architecture documents I wrote in December 2026. They are **not shipped** and have no public code yet; I list them so you can see where the stack is heading.
+
+| Project | What the spec covers | Stack (planned) |
+|---|---|---|
+| **Jisha** | Self-hostable, API-first RAG support agent grounded in technical documentation: answers only from retrieved evidence, cites the exact passage, refuses when evidence is weak and escalates with a structured handoff. Hybrid retrieval + rerank, claim-level evals, PII scrubbing, layered prompt-injection defence, observability. | Python, FastAPI, Pydantic v2, PostgreSQL + pgvector, LangGraph, Next.js |
+| **Tenkai** | Agent-first deployment control plane for a VPS fleet: outbound-only Rust agent with mTLS, signed typed commands, blue-green releases with instant rollback, encrypted secrets and audit trail. | Rust (Axum, Tokio, tonic gRPC), PostgreSQL, React 19, Tauri 2, Docker, Traefik |
+| **Kanshi** | Self-hosted control centre for background jobs across languages: retries, dead-letter queue, schedules, alerts, Prometheus metrics and a real-time dashboard. | TypeScript, Fastify 5, Drizzle, PostgreSQL, React 19, Prometheus |
+| **Seiton** | Multi-tenant, offline-first inventory, orders and invoicing for small distributors and shops (DIAN e-invoicing adapter): append-only stock ledger, row-level-security tenancy, RBAC/passkeys. | Tauri 2 (Rust) + React, Expo React Native, Astro, NestJS on Fastify, PostgreSQL, Docker Compose |
 
 ---
 
@@ -207,6 +197,11 @@
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 ![3D / CG pipeline](https://img.shields.io/badge/3D%20%2F%20CG%20pipeline-E3B55E?style=flat-square&logoColor=0B0D10)
 ![SDD / TDD / Review gates](https://img.shields.io/badge/SDD%20%2F%20TDD%20%2F%20Review%20gates-1F2937?style=flat-square)
+
+**Observability hooks — optional integrations shipped in Araxys**
+
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry%20(optional)-3C3C3C?style=flat-square&logo=opentelemetry&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus%20(optional)-E6522C?style=flat-square&logo=prometheus&logoColor=white)
 
 ---
 

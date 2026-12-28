@@ -128,7 +128,7 @@
     h1 {
       margin-top: 26px;
       font-family: var(--display); font-weight: 600;
-      font-size: clamp(44px, 6.4vw, 78px); line-height: 0.98; letter-spacing: 0.002em;
+      font-size: clamp(32px, 3.8vw, 54px); line-height: 1.04; letter-spacing: 0.002em;
     }
     h1 span { display: block; }
     h1 .dim { color: rgba(244, 239, 230, 0.48); }
@@ -152,6 +152,18 @@
     }
     .btn.primary:hover { background: #edc474; border-color: #edc474; }
     .btn .arrow { font-family: var(--sans); }
+    .targeting {
+      margin-top: 22px; display: flex; align-items: flex-start; gap: 14px;
+      font-family: var(--mono); font-size: 12px; line-height: 1.6; letter-spacing: 0.01em; color: rgba(244, 239, 230, 0.88);
+    }
+    .targeting .lbl { flex: none; color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; padding-top: 1px; }
+    .targeting ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 24px; }
+    .targeting li { position: relative; padding-left: 14px; }
+    .targeting li::before { content: "▸"; position: absolute; left: 0; color: var(--gold); }
+    @media (max-width: 560px) {
+      .targeting { flex-direction: column; gap: 6px; }
+      .targeting ul { grid-template-columns: 1fr; }
+    }
 
     /* stack index card in hero */
     .index-card {
@@ -241,8 +253,23 @@
     .project { padding: 22px 22px 20px; }
     .project h3 { font-size: 22px; }
     .project .mono-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); }
+
+    /* design-stage work */
+    .design-note {
+      border: 1px dashed var(--line-strong); border-radius: 12px;
+      padding: 14px 18px; margin-bottom: 22px; color: var(--muted); font-size: 14.5px; max-width: 88ch;
+    }
+    .design-note b { color: var(--ivory); font-weight: 600; }
+    .design-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .design { padding: 22px 24px 20px; }
+    .design h3 { font-size: 22px; }
+    .design .tag { color: var(--muted); border-color: var(--line-strong); }
+    .design .role-line { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2); }
     @media (max-width: 960px) {
       .building, .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .design-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 660px) {
       .building, .projects { grid-template-columns: 1fr; }
@@ -311,8 +338,8 @@
         <span class="brand-name">Samuel Urrego</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#building">Building</a>
-        <a href="#work">Work</a>
+        <a href="#flagship">Flagship</a>
+        <a href="#work">Projects</a>
         <a href="#stack">Stack</a>
         <a href="#principles">Approach</a>
         <a class="nav-cta" href="#contact">Contact</a>
@@ -326,15 +353,24 @@
         <div>
           <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span class="eb-full">Software Engineer <b>·</b> Colombia <b>·</b> Open to remote</span><span class="eb-short">Software Engineer <b>·</b> Open to remote</span></p>
           <h1 id="hero-title">
-            <span>Backend systems.</span>
-            <span>AI engineering <span class="dim" style="display:inline">&amp;</span></span>
-            <span class="gold">security software.</span>
+            <span>Secure FastAPI backends.</span>
+            <span><span class="dim" style="display:inline">LLM &amp; RAG</span> systems.</span>
+            <span class="gold">Rust tooling for AI delivery.</span>
           </h1>
           <p class="lede">
-            I'm Samuel Esteban Urrego Valencia. I design and ship <strong>typed backends</strong>, <strong>agent tooling</strong> and
-            <strong>security libraries</strong> — mostly in Rust, Python and TypeScript, with .NET and SQL Server where the data lives.
-            I also build the 3D/CG visuals for my products myself.
+            I'm Samuel Esteban Urrego Valencia. I build <strong>secure Python/FastAPI backends</strong> and <strong>LLM/RAG systems</strong>
+            — and the <strong>Rust tooling</strong> that keeps AI-assisted delivery disciplined. I also render 3D/CG product visuals
+            with a private Rust path tracer and Python pipeline.
           </p>
+          <div class="targeting">
+            <span class="lbl">Open to</span>
+            <ul aria-label="Target roles">
+              <li>Backend Engineer — Python/FastAPI + LLM/RAG</li>
+              <li>Forward-Deployed / AI Solutions Engineer</li>
+              <li>Software Engineer — Rust or C#/.NET backend</li>
+              <li>Full-Stack Engineer — Python + React/TypeScript</li>
+            </ul>
+          </div>
           <div class="actions">
             <a class="btn primary" href="https://port-folio-murex-mu.vercel.app" target="_blank" rel="noopener">View portfolio <span class="arrow" aria-hidden="true">↗</span></a>
             <a class="btn" href="https://github.com/Samuel-Urrego" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
@@ -346,48 +382,33 @@
         <aside class="index-card" aria-label="Stack index">
           <div class="index-head"><span class="t">Stack index</span><span class="s">05 domains</span></div>
           <ul>
+            <li><span class="k">Python</span><span class="v"><b>Araxys · ChatBotVectorialDB</b> <em>— FastAPI, RAG, Pydantic</em></span></li>
             <li><span class="k">Rust</span><span class="v"><b>Nix</b> <em>— AI stack: Rust CLI, TUI, agents, skills</em></span></li>
-            <li><span class="k">Python</span><span class="v"><b>Araxys · Singularity</b> <em>— API security, typed SQL</em></span></li>
             <li><span class="k">TypeScript</span><span class="v"><b>Astro · React · Fastify</b> <em>— docs, shops, apps</em></span></li>
             <li><span class="k">.NET / SQL</span><span class="v"><b>SQLSERVERMCP · Blazor</b> <em>— SQL tooling</em></span></li>
-            <li><span class="k">3D / CG</span><span class="v"><b>Product visualisation</b> <em>— CG render pipeline</em></span></li>
+            <li><span class="k">3D / CG</span><span class="v"><b>Product visualisation</b> <em>— Rust path tracer + 3D pipeline</em></span></li>
           </ul>
         </aside>
       </div>
     </section>
 
-    <section id="building" aria-labelledby="building-title">
+    <section id="flagship" aria-labelledby="flagship-title">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="kicker">Currently building</p>
-            <h2 id="building-title">Three things shipping right now</h2>
+            <p class="kicker">Flagship work</p>
+            <h2 id="flagship-title">What I'd show you first</h2>
           </div>
-          <p class="section-note">Active work I can point to — tagged releases, live traffic and shipped code — not a graveyard of half-finished demos.</p>
+          <p class="section-note">A published Python/FastAPI security library, an agentic Rust toolchain, and a live e-commerce platform — tagged releases, live traffic and shipped code.</p>
         </div>
 
         <div class="building">
           <article class="card">
             <div class="card-top">
-              <h3><a href="https://github.com/Samuel-Urrego/Nix" target="_blank" rel="noopener">Nix</a></h3>
-              <span class="tag">v0.3.0</span>
-            </div>
-            <p>Open-source <b>AI engineering stack</b> for disciplined software delivery: spec-driven development, strict TDD, reviewer gates, adversarial <em>Judgment Day</em> review and persistent memory — in one native Rust CLI/TUI binary, no Node runtime.</p>
-            <ul class="chips" aria-label="Stack">
-              <li>Rust</li><li>nix-core + nix-ai</li><li>CLI / TUI</li><li>MIT</li>
-            </ul>
-            <div class="card-links">
-              <a href="https://github.com/Samuel-Urrego/Nix" target="_blank" rel="noopener">Repository ↗</a>
-              <a href="https://github.com/Samuel-Urrego/Nix/releases" target="_blank" rel="noopener">Releases ↗</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
               <h3><a href="https://github.com/Samuel-Urrego/Araxys" target="_blank" rel="noopener">Araxys</a></h3>
-              <span class="tag">v0.14.0</span>
+              <span class="tag">v0.14.0 · PyPI</span>
             </div>
-            <p>Plug-and-play <b>security for FastAPI</b>: JWT, OAuth2/OIDC, API keys, MFA, WebAuthn, RBAC, rate limiting, honeypots, prompt-injection and malware guards, AWS WAF bridge, threat intelligence and AES-256-GCM encrypted audit logs.</p>
+            <p>Python <b>security middleware for FastAPI</b>: JWT, OAuth2/OIDC, API keys, MFA, WebAuthn, RBAC, rate limiting, honeypots, XSS/SQLi sanitization, prompt-injection and malware guards, AWS WAF bridge, threat intelligence and AES-256-GCM encrypted audit logs. Optional Redis, OpenTelemetry and Prometheus hooks.</p>
             <ul class="chips" aria-label="Stack">
               <li>Python</li><li>FastAPI</li><li>Pydantic v2</li><li>PyPI</li>
             </ul>
@@ -395,6 +416,21 @@
               <a href="https://github.com/Samuel-Urrego/Araxys" target="_blank" rel="noopener">Repository ↗</a>
               <a href="https://pypi.org/project/araxys/" target="_blank" rel="noopener">PyPI ↗</a>
               <a href="https://araxys-web.vercel.app" target="_blank" rel="noopener">Docs ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3><a href="https://github.com/Samuel-Urrego/Nix" target="_blank" rel="noopener">Nix</a></h3>
+              <span class="tag">v0.3.0 · Rust</span>
+            </div>
+            <p>Open-source stack for <b>agentic, disciplined AI-assisted delivery</b>: spec-driven development, strict TDD, reviewer gates, adversarial <em>Judgment Day</em> review and persistent memory, with a catalog of agents and skills — in one native Rust CLI/TUI binary, no Node runtime.</p>
+            <ul class="chips" aria-label="Stack">
+              <li>Rust</li><li>nix-core + nix-ai</li><li>CLI / TUI</li><li>MIT</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/Samuel-Urrego/Nix" target="_blank" rel="noopener">Repository ↗</a>
+              <a href="https://github.com/Samuel-Urrego/Nix/releases" target="_blank" rel="noopener">Releases ↗</a>
             </div>
           </article>
 
@@ -427,6 +463,15 @@
 
         <div class="projects">
           <article class="card project">
+            <div class="card-top"><h3><a href="https://github.com/Samuel-Urrego/ChatBotVectorialDB" target="_blank" rel="noopener">ChatBotVectorialDB</a></h3><span class="mono-label">Python · RAG</span></div>
+            <p>RAG backend for regulatory and legal document Q&amp;A: FastAPI + LangChain, PyPDF ingestion, 2048-dim OpenAI embeddings in a Pinecone vector store, and a GPT-4o-mini answering chain with a strict prompt.</p>
+            <ul class="chips" aria-label="Stack"><li>FastAPI</li><li>LangChain</li><li>Pinecone</li><li>OpenAI</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/Samuel-Urrego/ChatBotVectorialDB" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+
+          <article class="card project">
             <div class="card-top"><h3><a href="https://github.com/Samuel-Urrego/Singularity" target="_blank" rel="noopener">Singularity</a></h3><span class="mono-label">Python · PyPI</span></div>
             <p>SQL Server stored procedures → Pydantic v2 models, automatically. Introspect a procedure and get a typed model at runtime or as generated Python code you can commit.</p>
             <ul class="chips" aria-label="Stack"><li>SQL Server</li><li>Pydantic v2</li><li>ODBC</li><li>CLI</li></ul>
@@ -442,15 +487,6 @@
             <ul class="chips" aria-label="Stack"><li>.NET 10</li><li>MCP SDK</li><li>SQL Server</li><li>JSON results</li></ul>
             <div class="card-links">
               <a href="https://github.com/Samuel-Urrego/SQLSERVERMCP" target="_blank" rel="noopener">Repository ↗</a>
-            </div>
-          </article>
-
-          <article class="card project">
-            <div class="card-top"><h3><a href="https://github.com/Samuel-Urrego/ChatBotVectorialDB" target="_blank" rel="noopener">ChatBotVectorialDB</a></h3><span class="mono-label">Python · RAG</span></div>
-            <p>RAG backend for regulatory and legal document Q&amp;A: PyPDF ingestion, 2048-dim OpenAI embeddings in Pinecone, and a GPT-4o-mini answering chain served by FastAPI.</p>
-            <ul class="chips" aria-label="Stack"><li>FastAPI</li><li>LangChain</li><li>Pinecone</li><li>OpenAI</li></ul>
-            <div class="card-links">
-              <a href="https://github.com/Samuel-Urrego/ChatBotVectorialDB" target="_blank" rel="noopener">Repository ↗</a>
             </div>
           </article>
 
@@ -487,6 +523,50 @@
       </div>
     </section>
 
+    <section id="design" aria-labelledby="design-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">In design — specs first</p>
+            <h2 id="design-title">What I'm specifying next</h2>
+          </div>
+          <p class="section-note">Product specs and architecture docs written in December 2026. No public code yet.</p>
+        </div>
+
+        <p class="design-note"><b>Not shipped yet.</b> These four are design-stage: product, stack, architecture and roadmap documents exist; implementation has not started. Listed so you can see where the stack is heading — not as delivered work.</p>
+
+        <div class="design-grid">
+          <article class="card design">
+            <div class="card-top"><h3>Jisha</h3><span class="tag">Design only</span></div>
+            <p class="role-line">RAG support agent · Python / FastAPI</p>
+            <p>Self-hostable support agent grounded in technical documentation: answers only from retrieved evidence, cites the exact passage, refuses when evidence is weak and escalates with a structured handoff. Hybrid retrieval + rerank, claim-level evals, PII scrubbing, prompt-injection defence and observability.</p>
+            <ul class="chips" aria-label="Planned stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL + pgvector</li><li>LangGraph</li><li>Next.js</li></ul>
+          </article>
+
+          <article class="card design">
+            <div class="card-top"><h3>Tenkai</h3><span class="tag">Design only</span></div>
+            <p class="role-line">Deployment control plane · Rust</p>
+            <p>Agent-first deployment control plane for a VPS fleet: outbound-only Rust agent with mTLS, signed typed commands, blue-green releases with instant rollback, encrypted secrets and an audit trail — no fleet SSH keys.</p>
+            <ul class="chips" aria-label="Planned stack"><li>Rust</li><li>Axum · Tokio · tonic</li><li>PostgreSQL</li><li>React 19 · Tauri 2</li><li>Docker · Traefik</li></ul>
+          </article>
+
+          <article class="card design">
+            <div class="card-top"><h3>Kanshi</h3><span class="tag">Design only</span></div>
+            <p class="role-line">Background-job control centre · TypeScript</p>
+            <p>Self-hosted control centre for background jobs across languages: retries, dead-letter queue, schedules, alerts, Prometheus metrics and a real-time dashboard, on Postgres as the only stateful dependency.</p>
+            <ul class="chips" aria-label="Planned stack"><li>TypeScript</li><li>Fastify 5 · Drizzle</li><li>PostgreSQL</li><li>Prometheus</li><li>React 19</li></ul>
+          </article>
+
+          <article class="card design">
+            <div class="card-top"><h3>Seiton</h3><span class="tag">Design only</span></div>
+            <p class="role-line">Inventory &amp; invoicing · Tauri + React</p>
+            <p>Multi-tenant, offline-first inventory, orders and invoicing for small distributors and shops: append-only stock ledger, row-level-security tenancy, RBAC/passkeys and a DIAN e-invoicing adapter for Colombia.</p>
+            <ul class="chips" aria-label="Planned stack"><li>Tauri 2 (Rust)</li><li>React · Expo</li><li>Astro</li><li>NestJS on Fastify</li><li>PostgreSQL</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="stack" aria-labelledby="stack-title">
       <div class="wrap">
         <div class="section-head">
@@ -494,7 +574,7 @@
             <p class="kicker">Tech stack</p>
             <h2 id="stack-title">Tools I reach for</h2>
           </div>
-          <p class="section-note">Chosen for fit, not fashion — and every item here shows up in code I can link to.</p>
+          <p class="section-note">Chosen for fit, not fashion — every item here shows up in shipped code, published packages or the design specs above.</p>
         </div>
 
         <div class="stack-grid">
