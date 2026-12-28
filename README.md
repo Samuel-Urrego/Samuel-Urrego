@@ -56,6 +56,20 @@
 
 <table>
 <tr>
+<td colspan="2" valign="top">
+  <h3><a href="https://github.com/Samuel-Urrego/Araxys">Araxys</a></h3>
+  <p>Plug-and-play security middleware for FastAPI — one shield, every layer: rate limiting and honeypots, JWT, API keys, MFA, OAuth2/OIDC, RBAC and passkeys, CSRF/CORS, XSS/SQLi sanitizers, malware and prompt-injection scanning, security headers, and an AES-256-GCM + SHA-256 hash-chain audit log (Redis optional). Published on PyPI at v0.14.0; the repository's main branch is at v0.14.3.</p>
+  <p>
+    <img src="https://img.shields.io/pypi/v/araxys?style=flat-square&label=pypi&color=E3B55E" alt="Araxys on PyPI" />
+    <img src="https://img.shields.io/badge/Python%203.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" />
+    <img src="https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI 0.115+" />
+    <img src="https://img.shields.io/badge/Pydantic%20v2-E92063?style=flat-square&logo=pydantic&logoColor=white" alt="Pydantic v2" />
+    <img src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" alt="MIT License" />
+  </p>
+  <p><a href="https://github.com/Samuel-Urrego/Araxys">Repository</a> · <a href="https://pypi.org/project/araxys/">PyPI</a> · <a href="https://araxys-web.vercel.app">Docs</a></p>
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
   <h3><a href="https://github.com/Samuel-Urrego/ChatBotVectorialDB">ChatBotVectorialDB</a></h3>
   <p>RAG backend for regulatory and legal document Q&amp;A: FastAPI + LangChain over a Pinecone vector store (2048-dim OpenAI embeddings), PyPDF ingestion, and a GPT-4o-mini answering chain with a strict corporate prompt.</p>
@@ -100,18 +114,6 @@
     <img src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
   </p>
   <p><a href="https://github.com/Samuel-Urrego/PortFolio">Repository</a> · <a href="https://port-folio-murex-mu.vercel.app">Live</a></p>
-</td>
-</tr>
-<tr>
-<td colspan="2" valign="top">
-  <h3><a href="https://github.com/Samuel-Urrego/Araxys-Web">Araxys-Web</a></h3>
-  <p>Official documentation site for Araxys: Astro 6 + Tailwind CSS v4, Pagefind offline search, dark-first layout and 22+ security module guides. Deployed on Vercel.</p>
-  <p>
-    <img src="https://img.shields.io/badge/Astro%206-BC52EE?style=flat-square&logo=astro&logoColor=white" alt="Astro 6" />
-    <img src="https://img.shields.io/badge/Tailwind%20CSS%20v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
-    <img src="https://img.shields.io/badge/Pagefind-FF6B6B?style=flat-square" alt="Pagefind" />
-  </p>
-  <p><a href="https://github.com/Samuel-Urrego/Araxys-Web">Repository</a> · <a href="https://araxys-web.vercel.app">Live</a></p>
 </td>
 </tr>
 </table>

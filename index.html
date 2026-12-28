@@ -249,9 +249,11 @@
     .card-links a:hover { color: var(--gold); border-color: var(--gold); }
 
     /* project grid */
-    .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .project { padding: 22px 22px 20px; }
     .project h3 { font-size: 22px; }
+    .project-wide { grid-column: 1 / -1; }
+    .project-wide p { max-width: 88ch; }
     .project .mono-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); }
 
     /* design-stage work */
@@ -462,6 +464,17 @@
         </div>
 
         <div class="projects">
+          <article class="card project project-wide">
+            <div class="card-top"><h3><a href="https://github.com/Samuel-Urrego/Araxys" target="_blank" rel="noopener">Araxys</a></h3><span class="mono-label">Python · FastAPI · PyPI</span></div>
+            <p>Plug-and-play <b>security middleware for FastAPI</b> — one shield, every layer: rate limiting and honeypots, JWT, API keys, MFA, OAuth2/OIDC, RBAC and passkeys, CSRF/CORS, XSS/SQLi sanitizers, malware and prompt-injection scanning, security headers, and an AES-256-GCM + SHA-256 hash-chain audit log (Redis optional). Published on PyPI at v0.14.0; the repository's main branch is at v0.14.3.</p>
+            <ul class="chips" aria-label="Stack"><li>Python 3.11+</li><li>FastAPI 0.115+</li><li>Pydantic v2</li><li>PyPI</li><li>MIT</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/Samuel-Urrego/Araxys" target="_blank" rel="noopener">Repository ↗</a>
+              <a href="https://pypi.org/project/araxys/" target="_blank" rel="noopener">PyPI ↗</a>
+              <a href="https://araxys-web.vercel.app" target="_blank" rel="noopener">Docs ↗</a>
+            </div>
+          </article>
+
           <article class="card project">
             <div class="card-top"><h3><a href="https://github.com/Samuel-Urrego/ChatBotVectorialDB" target="_blank" rel="noopener">ChatBotVectorialDB</a></h3><span class="mono-label">Python · RAG</span></div>
             <p>RAG backend for regulatory and legal document Q&amp;A: FastAPI + LangChain, PyPDF ingestion, 2048-dim OpenAI embeddings in a Pinecone vector store, and a GPT-4o-mini answering chain with a strict prompt.</p>
@@ -499,17 +512,6 @@
               <a href="https://port-folio-murex-mu.vercel.app" target="_blank" rel="noopener">Live ↗</a>
             </div>
           </article>
-
-          <article class="card project">
-            <div class="card-top"><h3><a href="https://github.com/Samuel-Urrego/Araxys-Web" target="_blank" rel="noopener">Araxys-Web</a></h3><span class="mono-label">Astro 6 · Docs</span></div>
-            <p>Official documentation site for Araxys: Astro 6 + Tailwind CSS v4, Pagefind offline search, dark-first layout and guides for every security module.</p>
-            <ul class="chips" aria-label="Stack"><li>Astro 6</li><li>Tailwind v4</li><li>Pagefind</li><li>Vercel</li></ul>
-            <div class="card-links">
-              <a href="https://github.com/Samuel-Urrego/Araxys-Web" target="_blank" rel="noopener">Repository ↗</a>
-              <a href="https://araxys-web.vercel.app" target="_blank" rel="noopener">Live ↗</a>
-            </div>
-          </article>
-
         </div>
       </div>
     </section>
